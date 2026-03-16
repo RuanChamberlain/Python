@@ -1,0 +1,42 @@
+import math
+# Show menu
+print("Investment - to calculate the amount of interest you'll earn on your investment.")
+print("Bond       - to calculate the amount you'll have to pay on a home loan.")
+# Ask user choice
+choice = input("Enter either 'investment' or 'bond' from the menu above to proceed: ")
+
+choice = choice.lower()
+# if investment, ask for deposit, interest rate, years and type of interest
+if choice == "investment":
+
+    deposit = float(input("Enter the amount of money you are depositing: "))
+    rate = float(input("Enter the interest rate (number only): "))
+    years = int(input("Enter the number of years you plan on investing: "))
+    interest = input("Enter 'simple' or 'compound' interest: ")
+
+    rate = rate / 100
+
+    if interest.lower() == "simple":
+        total = deposit * (1 + rate * years)
+
+    elif interest.lower() == "compound":
+        total = deposit * math.pow((1 + rate), years)
+
+    print("The total amount after interest is:", round(total, 2))
+
+# if bond, ask for present value of the house, interest rate and months to repay
+elif choice == "bond":
+
+    house_value = float(input("Enter the present value of the house: "))
+    rate = float(input("Enter the interest rate (number only): "))
+    months = int(input("Enter the number of months to repay the bond: "))
+
+    rate = rate / 100 / 12
+
+    repayment = (rate * house_value) / (1 - (1 + rate) ** (-months))
+
+    print("Your monthly repayment will be:", round(repayment, 2))
+
+
+else:
+    print("Invalid input. Please enter 'investment' or 'bond'.")
